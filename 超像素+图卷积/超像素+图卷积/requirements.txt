@@ -1,0 +1,21 @@
+# 高光谱工作台（hsi_app）依赖
+# Python 建议 3.10–3.12（Windows / macOS / Linux）；安装：
+#   py -3 -m venv .venv
+#   .venv\Scripts\activate
+#   pip install -r requirements.txt
+
+numpy>=1.22,<3
+scipy>=1.9,<2.1
+scikit-image>=0.21,<1
+networkx>=3.0
+
+Pillow>=9.0
+tifffile>=2023.1.23
+
+matplotlib>=3.6,<4
+pandas>=2.0,<3
+
+opencv-python-headless>=4.8,<5
+colour-science>=0.4.2,<4
+
+torch>=2.0,<3

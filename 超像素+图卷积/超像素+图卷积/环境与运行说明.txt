@@ -1,0 +1,83 @@
+================================================================================
+  高光谱工作台 — 环境与跨电脑运行说明
+================================================================================
+将本文件夹整包复制到另一台电脑后：安装 Python → 一键创建虚拟环境 → 双击启动。
+
+
+一、每台新电脑至少需要
+--------------------------------------------------------------------------------
+  ① 操作系统：Windows 10/11（本说明以 Windows 为主；macOS/Linux 也可用同样依赖，
+     但需自行用 bash 创建 venv 并 pip install）。
+  ② Python 3.10、3.11 或 3.12（64 位推荐），官方安装时请勾选 「Add Python to PATH」，
+     或使用 Windows 「py」启动器。
+  ③ 磁盘空间：仅环境约 2～5 GB（含 PyTorch CPU 轮子与科学计算栈，视 pip 缓存而定）。
+  ④ 网络：首次安装依赖需能从 PyPI 下载包；若较慢可使用国内镜像（见文末）。
+
+
+二、换电脑后的推荐流程（只做一次）
+--------------------------------------------------------------------------------
+  1) 将整个项目文件夹拷贝到任意路径（路径可有中文但建议避免特殊符号）。
+  2) 双击运行：setup_env.bat
+       - 会在本目录下生成文件夹「.venv」虚拟环境；
+       - 自动 pip install -r requirements.txt；
+       - Python 不得低于 3.10。
+  3) 若成功，之后在任意机器上只需双击「启动程序.bat」即可。
+
+
+三、日常使用
+--------------------------------------------------------------------------------
+  · 双击「启动程序.bat」
+      优先级：若有 .venv\Scripts\python.exe 则用之；否则退回到系统 py/python。
+  · 亦可命令行在项目根目录执行：
+        .venv\Scripts\python.exe run_gui.py
+
+  不要用「把整个 .venv 从 A 机器复制到 B 机器」代替 setup_env.bat：
+      虚拟环境内含绝对路径，跨机复制常会失效；应在新电脑重新运行 setup_env.bat。
+
+
+四、依赖说明（与 requirements.txt 一致）
+--------------------------------------------------------------------------------
+  · 数值 / 图像：numpy, scipy, scikit-image, Pillow, tifffile
+  · 显示 / 绘图：matplotlib（后端 TkAgg）
+  · 界面：Tkinter（随官方 Python Windows 安装包提供，无需 pip）
+  · 伪彩色：colour-science
+  · HDR / 推断等：opencv-python-headless（无 GUI 窗口依赖，体积小）
+  · 深度学习：torch（默认 pip 轮子为 CPU 版即可运行本工具；若有 NVIDIA GPU 可另按官网说明换 CUDA 版）
+  · 表格等：pandas
+  · 图论（部分 skimage.graph 链路）：networkx
+
+
+五、GPU 说明
+--------------------------------------------------------------------------------
+  本工具 GCN 规模通常不大，CPU 即可。若需在 GPU 上训练，请到 PyTorch 官网按显卡与 CUDA
+  版本选择安装命令替换/补充 torch。
+
+
+六、常见问题
+--------------------------------------------------------------------------------
+  Q：提示 ModuleNotFoundError
+  A：在目标电脑重新执行 setup_env.bat；或用 .venv 里的 pip 手动安装报错中的包名。
+
+  Q：matplotlib 中文或负号告警
+  A：一般为字体缺失告警，不影响核心计算；可忽略或在系统安装中文字体。
+
+  Q：opencv 相关错误
+  A：已改用 opencv-python-headless；仍失败时检查是否与旧版 opencv 冲突，可先卸载：
+        .venv\Scripts\pip uninstall opencv-python opencv-contrib-python
+        .venv\Scripts\pip install -r requirements.txt
+
+  Q：color / colour-science 导入失败
+  A：pip 包名为 colour-science，代码里 import colour；勿装错其他同名包。
+
+
+七、使用 pip 镜像（可选）
+--------------------------------------------------------------------------------
+  在安装前可先执行（示例，清华镜像）：
+      .venv\Scripts\pip.exe config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+  或为单次安装：
+      pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+
+================================================================================
+文档版本：与当前 requirements.txt / 启动脚本配套。
+================================================================================
